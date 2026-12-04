@@ -1,0 +1,257 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public discoverable profile and E2EE identity key for a registered Hello user",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "about": { "type": "string" },
+        "photoThumb": { "type": "string" },
+        "online": { "type": "boolean" },
+        "publicIdentityKey": { "type": "string" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "username", "about", "online", "publicIdentityKey", "lastSeen", "createdAt", "updatedAt"]
+    },
+    "PrivateUserInfo": {
+      "title": "PrivateUserInfo",
+      "description": "Owner-only PII and privacy settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "email": { "type": "string" },
+        "privacyLastSeen": { "type": "string", "enum": ["EVERYONE", "CONTACTS", "NOBODY"] },
+        "privacyPhoto": { "type": "string", "enum": ["EVERYONE", "CONTACTS", "NOBODY"] },
+        "privacyAbout": { "type": "string", "enum": ["EVERYONE", "CONTACTS", "NOBODY"] },
+        "readReceiptsEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "privacyLastSeen", "privacyPhoto", "privacyAbout", "readReceiptsEnabled", "updatedAt"]
+    },
+    "UsernameEntry": {
+      "title": "UsernameEntry",
+      "description": "Public username lookup directory entry",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "displayName", "createdAt", "updatedAt"]
+    },
+    "PrivateChat": {
+      "title": "PrivateChat",
+      "description": "1-to-1 private conversation metadata",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "createdBy": { "type": "string" },
+        "lastMessagePreview": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageType": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "createdBy", "lastMessagePreview", "lastMessageSenderId", "lastMessageType", "lastMessageAt", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "E2EE encrypted private chat message",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "ciphertext": { "type": "string" },
+        "iv": { "type": "string" },
+        "senderPublicKey": { "type": "string" },
+        "encrypted": { "type": "boolean" },
+        "messageType": { "type": "string" },
+        "replyToMessageId": { "type": "string" },
+        "replyToPreview": { "type": "string" },
+        "forwarded": { "type": "boolean" },
+        "edited": { "type": "boolean" },
+        "deleted": { "type": "boolean" },
+        "status": { "type": "string" },
+        "reactions": { "type": "object" },
+        "transferId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "fileSize": { "type": "integer" },
+        "fileSha256": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "memberUids", "ciphertext", "iv", "senderPublicKey", "encrypted", "messageType", "forwarded", "edited", "deleted", "status", "createdAt", "updatedAt"]
+    },
+    "Group": {
+      "title": "Group",
+      "description": "Group conversation metadata and permissions",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "adminUids": { "type": "array" },
+        "inviteCode": { "type": "string" },
+        "adminOnlyMessaging": { "type": "boolean" },
+        "adminOnlyEditInfo": { "type": "boolean" },
+        "allowMemberInvites": { "type": "boolean" },
+        "lastMessagePreview": { "type": "string" },
+        "lastMessageSenderName": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "createdBy", "memberUids", "adminUids", "inviteCode", "adminOnlyMessaging", "adminOnlyEditInfo", "allowMemberInvites", "lastMessagePreview", "lastMessageSenderName", "lastMessageAt", "createdAt", "updatedAt"]
+    },
+    "GroupMessage": {
+      "title": "GroupMessage",
+      "description": "Group chat message",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "ciphertext": { "type": "string" },
+        "iv": { "type": "string" },
+        "encrypted": { "type": "boolean" },
+        "messageType": { "type": "string" },
+        "replyToMessageId": { "type": "string" },
+        "replyToPreview": { "type": "string" },
+        "forwarded": { "type": "boolean" },
+        "edited": { "type": "boolean" },
+        "deleted": { "type": "boolean" },
+        "reactions": { "type": "object" },
+        "readByUids": { "type": "array" },
+        "transferId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "fileSize": { "type": "integer" },
+        "fileSha256": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "senderId", "senderName", "memberUids", "ciphertext", "iv", "encrypted", "messageType", "forwarded", "edited", "deleted", "readByUids", "createdAt", "updatedAt"]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "WebRTC audio/video call signaling document",
+      "type": "object",
+      "properties": {
+        "callerId": { "type": "string" },
+        "callerName": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "receiverName": { "type": "string" },
+        "groupId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "callType": { "type": "string", "enum": ["AUDIO", "VIDEO", "GROUP_AUDIO", "GROUP_VIDEO"] },
+        "state": { "type": "string", "enum": ["RINGING", "ACTIVE", "ENDED", "MISSED", "REJECTED"] },
+        "offerSdp": { "type": "string" },
+        "answerSdp": { "type": "string" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerId", "callerName", "receiverId", "receiverName", "memberUids", "callType", "state", "durationSeconds", "createdAt", "updatedAt"]
+    },
+    "P2PTransfer": {
+      "title": "P2PTransfer",
+      "description": "Metadata and WebRTC DataChannel signaling for direct peer-to-peer file transfer (no file bytes stored)",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "fileName": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "fileSize": { "type": "integer" },
+        "sha256": { "type": "string" },
+        "transferType": { "type": "string" },
+        "status": { "type": "string", "enum": ["OFFERED", "ACCEPTED", "TRANSFERRING", "COMPLETED", "CANCELLED", "FAILED"] },
+        "offerSdp": { "type": "string" },
+        "answerSdp": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "senderId", "receiverId", "memberUids", "fileName", "mimeType", "fileSize", "sha256", "transferType", "status", "createdAt", "updatedAt"]
+    },
+    "StatusPost": {
+      "title": "StatusPost",
+      "description": "24-hour expiring status update",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["TEXT", "PHOTO", "VIDEO"] },
+        "textContent": { "type": "string" },
+        "backgroundColorHex": { "type": "string" },
+        "mediaTransferId": { "type": "string" },
+        "mediaFileName": { "type": "string" },
+        "mediaMimeType": { "type": "string" },
+        "privacyMode": { "type": "string", "enum": ["ALL_CONTACTS", "ONLY_SHARE_WITH"] },
+        "allowedViewerUids": { "type": "array" },
+        "viewerUids": { "type": "array" },
+        "expiresAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "mediaType", "textContent", "backgroundColorHex", "privacyMode", "allowedViewerUids", "viewerUids", "expiresAtMillis", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Registered user public profile and E2EE key"
+    },
+    "/users/{uid}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateUserInfo" },
+      "description": "Owner-isolated PII and privacy preferences"
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameEntry" },
+      "description": "Public handle directory for discovering registered users"
+    },
+    "/privateChats/{chatId}": {
+      "schema": { "$ref": "#/entities/PrivateChat" },
+      "description": "1-to-1 private chat metadata"
+    },
+    "/privateChats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Encrypted 1-to-1 messages"
+    },
+    "/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/Group" },
+      "description": "Group chat metadata and permissions"
+    },
+    "/groups/{groupId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/GroupMessage" },
+      "description": "Group chat messages"
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "WebRTC call signaling state"
+    },
+    "/transfers/{transferId}": {
+      "schema": { "$ref": "#/entities/P2PTransfer" },
+      "description": "P2P WebRTC DataChannel signaling metadata"
+    },
+    "/statuses/{statusId}": {
+      "schema": { "$ref": "#/entities/StatusPost" },
+      "description": "24-hour status updates"
+    }
+  }
+}

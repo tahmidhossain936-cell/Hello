@@ -1,0 +1,6 @@
+{
+  "name": "Hello",
+  "description": "Real-time Android messaging, P2P file sharing, and WebRTC voice/video calling app backed by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
